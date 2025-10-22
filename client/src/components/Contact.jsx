@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Mail, Linkedin, Github, Twitter } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Linkedin, Github, Twitter } from 'lucide-react';
 
 export default function Contact() {
   const [isVisible, setIsVisible] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -27,10 +34,19 @@ export default function Contact() {
     };
   }, []);
 
-  const handleGetInTouch = () => {
-    // todo: remove mock functionality - Add actual contact form or email link
-    console.log('Get in touch clicked');
-    window.location.href = 'mailto:kapish.sah@example.com';
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // todo: remove mock functionality - Add actual form submission
+    console.log('Form submitted:', formData);
+    alert(`Thank you ${formData.name}! Your message has been sent.`);
+    setFormData({ name: '', email: '', message: '' });
+  };
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
   };
 
   return (
@@ -41,75 +57,114 @@ export default function Contact() {
     >
       <div className="container mx-auto max-w-4xl">
         <div 
-          className="text-center transition-all duration-700 ease-out"
+          className="text-center transition-all duration-700 ease-out mb-12"
           style={{
             opacity: isVisible ? 1 : 0,
             transform: isVisible ? 'translateY(0)' : 'translateY(50px)'
           }}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Let's Work Together
+            Contact Me
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             I'm always open to discussing new projects, creative ideas, or opportunities 
             to be part of your vision.
           </p>
+        </div>
 
-          <div 
-            className="transition-all duration-700 ease-out delay-200"
-            style={{
-              opacity: isVisible ? 1 : 0,
-              transform: isVisible ? 'translateY(0)' : 'translateY(50px)',
-              transitionDelay: '200ms'
-            }}
-          >
+        {/* Contact Form */}
+        <div 
+          className="transition-all duration-700 ease-out delay-200 mb-12"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(50px)',
+            transitionDelay: '200ms'
+          }}
+        >
+          <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl mx-auto">
+            <div>
+              <Input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                className="w-full"
+                data-testid="input-name"
+              />
+            </div>
+            <div>
+              <Input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                className="w-full"
+                data-testid="input-email"
+              />
+            </div>
+            <div>
+              <Textarea
+                name="message"
+                placeholder="Your Message"
+                value={formData.message}
+                onChange={handleChange}
+                required
+                rows={6}
+                className="w-full resize-none"
+                data-testid="input-message"
+              />
+            </div>
             <Button 
+              type="submit"
               size="lg"
-              onClick={handleGetInTouch}
-              className="px-10 py-6 text-lg font-semibold hover-elevate active-elevate-2 mb-12"
-              data-testid="button-contact"
+              className="w-full hover-elevate transition-transform active:scale-95"
+              data-testid="button-send"
             >
-              <Mail className="mr-2 h-5 w-5" />
-              Get In Touch
+              Send Message
             </Button>
-          </div>
+          </form>
+        </div>
 
-          <div 
-            className="flex justify-center gap-6 transition-all duration-700 ease-out delay-400"
-            style={{
-              opacity: isVisible ? 1 : 0,
-              transform: isVisible ? 'translateY(0)' : 'translateY(50px)',
-              transitionDelay: '400ms'
-            }}
+        {/* Social Links */}
+        <div 
+          className="flex justify-center gap-6 transition-all duration-700 ease-out delay-400"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(50px)',
+            transitionDelay: '400ms'
+          }}
+        >
+          <Button
+            size="icon"
+            variant="ghost"
+            className="hover-elevate transition-transform active:scale-95"
+            onClick={() => console.log('LinkedIn clicked')}
+            data-testid="button-linkedin"
           >
-            <Button
-              size="icon"
-              variant="ghost"
-              className="hover-elevate active-elevate-2"
-              onClick={() => console.log('LinkedIn clicked')}
-              data-testid="button-linkedin"
-            >
-              <Linkedin className="h-6 w-6" />
-            </Button>
-            <Button
-              size="icon"
-              variant="ghost"
-              className="hover-elevate active-elevate-2"
-              onClick={() => console.log('Github clicked')}
-              data-testid="button-github"
-            >
-              <Github className="h-6 w-6" />
-            </Button>
-            <Button
-              size="icon"
-              variant="ghost"
-              className="hover-elevate active-elevate-2"
-              onClick={() => console.log('Twitter clicked')}
-              data-testid="button-twitter"
-            >
-              <Twitter className="h-6 w-6" />
-            </Button>
-          </div>
+            <Linkedin className="h-6 w-6" />
+          </Button>
+          <Button
+            size="icon"
+            variant="ghost"
+            className="hover-elevate transition-transform active:scale-95"
+            onClick={() => console.log('Github clicked')}
+            data-testid="button-github"
+          >
+            <Github className="h-6 w-6" />
+          </Button>
+          <Button
+            size="icon"
+            variant="ghost"
+            className="hover-elevate transition-transform active:scale-95"
+            onClick={() => console.log('Twitter clicked')}
+            data-testid="button-twitter"
+          >
+            <Twitter className="h-6 w-6" />
+          </Button>
         </div>
       </div>
 

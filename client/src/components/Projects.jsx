@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ExternalLink } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ExternalLink, Github } from 'lucide-react';
 
 // todo: remove mock functionality - Replace with actual project data
 import ecommerceImage from '@assets/generated_images/E-commerce_website_mockup_2ea86b0c.png';
@@ -15,7 +16,8 @@ const projects = [
     description: 'A modern, responsive e-commerce website with seamless user experience and secure payment integration.',
     image: ecommerceImage,
     tags: ['React', 'Tailwind CSS', 'UI/UX'],
-    link: '#'
+    liveLink: '#',
+    githubLink: '#'
   },
   {
     id: 2,
@@ -23,7 +25,8 @@ const projects = [
     description: 'Mobile-first design for a food delivery application with intuitive navigation and real-time tracking.',
     image: mobileAppImage,
     tags: ['Mobile Design', 'Figma', 'UX Research'],
-    link: '#'
+    liveLink: '#',
+    githubLink: '#'
   },
   {
     id: 3,
@@ -31,7 +34,8 @@ const projects = [
     description: 'Professional dashboard interface with data visualization and comprehensive analytics features.',
     image: dashboardImage,
     tags: ['Dashboard', 'Data Viz', 'Bootstrap'],
-    link: '#'
+    liveLink: '#',
+    githubLink: '#'
   }
 ];
 
@@ -94,8 +98,7 @@ export default function Projects() {
               }}
             >
               <Card 
-                className="overflow-hidden hover-elevate active-elevate-2 transition-all duration-300 cursor-pointer group h-full"
-                onClick={() => console.log(`Project ${project.title} clicked`)}
+                className="overflow-hidden hover-elevate transition-all duration-300 group h-full flex flex-col"
                 data-testid={`card-project-${project.id}`}
               >
                 <div className="relative overflow-hidden aspect-video">
@@ -105,20 +108,15 @@ export default function Projects() {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-300"></div>
-                  <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="bg-background/90 backdrop-blur-sm p-2 rounded-full">
-                      <ExternalLink className="h-5 w-5 text-foreground" />
-                    </div>
-                  </div>
                 </div>
-                <div className="p-6">
+                <div className="p-6 flex-1 flex flex-col">
                   <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-muted-foreground mb-4">
+                  <p className="text-muted-foreground mb-4 flex-1">
                     {project.description}
                   </p>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 mb-4">
                     {project.tags.map((tag, tagIndex) => (
                       <Badge 
                         key={tagIndex}
@@ -128,6 +126,27 @@ export default function Projects() {
                         {tag}
                       </Badge>
                     ))}
+                  </div>
+                  <div className="flex gap-3">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="flex-1 hover-elevate transition-transform active:scale-95"
+                      onClick={() => console.log('View code clicked for', project.title)}
+                      data-testid={`button-github-${project.id}`}
+                    >
+                      <Github className="mr-2 h-4 w-4" />
+                      Code
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="flex-1 hover-elevate transition-transform active:scale-95"
+                      onClick={() => console.log('View live clicked for', project.title)}
+                      data-testid={`button-live-${project.id}`}
+                    >
+                      <ExternalLink className="mr-2 h-4 w-4" />
+                      View
+                    </Button>
                   </div>
                 </div>
               </Card>
