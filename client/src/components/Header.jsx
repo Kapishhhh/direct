@@ -35,7 +35,14 @@ export default function Header({ theme, onToggleTheme }) {
             KS
           </button>
           
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6">
+            <button 
+              onClick={() => scrollToSection('hero')}
+              className="text-foreground/80 hover:text-foreground transition-colors font-medium"
+              data-testid="link-home"
+            >
+              Home
+            </button>
             <button 
               onClick={() => scrollToSection('about')}
               className="text-foreground/80 hover:text-foreground transition-colors font-medium"
@@ -44,11 +51,11 @@ export default function Header({ theme, onToggleTheme }) {
               About
             </button>
             <button 
-              onClick={() => scrollToSection('work')}
+              onClick={() => scrollToSection('education')}
               className="text-foreground/80 hover:text-foreground transition-colors font-medium"
-              data-testid="link-work"
+              data-testid="link-education"
             >
-              Work
+              Education
             </button>
             <button 
               onClick={() => scrollToSection('experience')}
@@ -56,6 +63,13 @@ export default function Header({ theme, onToggleTheme }) {
               data-testid="link-experience"
             >
               Experience
+            </button>
+            <button 
+              onClick={() => scrollToSection('projects')}
+              className="text-foreground/80 hover:text-foreground transition-colors font-medium"
+              data-testid="link-projects"
+            >
+              Projects
             </button>
             <button 
               onClick={() => scrollToSection('contact')}
